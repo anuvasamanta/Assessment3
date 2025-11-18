@@ -1,0 +1,11 @@
+const express = require('express')
+const BlogController = require("../controllers/BlogController")
+const AuthChek=require('../middleware/AuthCheck')
+const route = express.Router()
+const uploads = require("../helper/MulterFile")
+route.post('/blogs',AuthChek, uploads.single('image'), BlogController.createBlog)
+route.post('/blogs/:id', AuthChek, uploads.single('image'), BlogController.updateBlog)
+route.get('/blogs', BlogController.blogList)
+route.get("/blog/:id", BlogController.singleBlog)
+route.get("/blogs/:id",AuthChek, BlogController.deleteBlog)
+module.exports = route

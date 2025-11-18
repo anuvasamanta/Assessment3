@@ -1,0 +1,27 @@
+body {
+  background-color: #f8f9fa;
+  padding-top: 40px;
+}
+
+.register-container {
+  max-width: 500px;
+  margin: 0 auto;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.profile-preview {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 15px;
+  display: block;
+  border: 2px solid #dee2e6;
+}
+
+.btn-register {
+  width: 100%;
+}

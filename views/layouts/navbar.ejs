@@ -1,0 +1,70 @@
+ <!-- Topbar -->
+    <nav class="navbar navbar-expand navbar-light bg-white topbar static-top shadow py-2">
+        <!-- Sidebar Toggle (Topbar) -->
+        <div class="d-flex align-items-center">
+            <button id="sidebarToggleTop" class="btn sidebar-toggle rounded-circle me-3">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a class="navbar-brand d-none d-md-block" href="/">Blog</a>
+        </div>
+
+        <!-- Topbar Navbar -->
+        <ul class="navbar-nav ms-auto d-flex align-items-center">
+
+
+            <!-- Contact Information -->
+            <li class="nav-item mx-2 d-none d-sm-block">
+                <div class="contact-info">
+                    <% if (typeof admin !=='undefined' && admin) { %>
+                        <span class="me-3">
+                            <i class="fas fa-user-circle"></i>
+                            <span><%= admin.name%></span>
+                        </span>
+                        <span>
+                            <i class="fas fa-envelope"></i>
+                            <span><%= admin.email %></span>
+                        </span>
+                    <% } else if (typeof user !=='undefined' && user) { %>
+                        <span class="me-3">
+                           <i class="fas fa-user-circle"></i>
+                            <span><%= user.name %></span>
+                        </span>
+                        <span>
+                            <i class="fas fa-envelope"></i>
+                            <span><%= user.email %></span>
+                        </span>
+                    <% } else { %>
+                        <span class="me-3">
+                          <i class="fas fa-user-circle"></i>
+                            <span>Name </span>
+                        </span>
+                        <span>
+                            <i class="fas fa-envelope"></i>
+                            <span>Email </span>
+                        </span>
+                    <% } %>
+                </div>
+            </li>
+
+            <div class="topbar-divider d-none d-sm-block mx-2"></div>
+
+            <!-- Nav Item - User Information -->
+            <li class="nav-item">
+                <div class="d-flex align-items-center">
+                    <% if (typeof admin !=='undefined' && admin) { %>
+                        <a href="/api/auth/admin/logout" class="btn btn-login">Logout</a>
+                        <a href="/admin/dashboard" class="btn btn-register">Admin Dashboard</a>
+                    <% } else if (typeof user !=='undefined' && user) { %>
+                        <a href="/api/auth/user/logout" class="btn btn-login">Logout</a>
+                        <% if (user.role==='user' ) { %>
+                            <a href="/dashboard" class="btn btn-register">User Dashboard</a>
+                        <% } %>
+                    <% } else { %>
+                        <a href="/login" class="btn btn-login">Login</a>
+                        <a href="/register" class="btn btn-register">Register</a>
+                    <% } %>
+                </div>
+            </li>
+        </ul>
+    </nav>
+    <!-- End of Topbar -->

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= blog.blogName %></title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+     <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="/css/nav.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .blog-container {
+            max-width: 800px;
+        }
+        .blog-image {
+            border-radius: 5px;
+            margin: 1.5rem 0;
+        }
+    </style>
+</head>
+<body>
+     <%- include('./layouts/navbar.ejs') %>
+    <div class="container blog-container">
+        <div class="text-center mb-4">
+            <h1 class="display-5">Blog: <%= blog.blogName %></h1>
+        </div>
+        
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="card-title h3 mb-3">Title: <%= blog.title %></h2>
+                
+                <div class="text-center">
+                    <img src="/<%= blog.image %>" class="blog-image img-fluid" width="500" alt="Blog image">
+                </div>
+                
+                <p class="card-text mt-3">Description: <%= blog.description %></p>
+                
+                <div class="mt-4">
+                    <a href="/" class="btn btn-outline-secondary">Back to Blog</a>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="text-center mt-5 text-muted">
+            <p>&copy; 2023 <%= blog.blogName %></p>
+        </footer>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
